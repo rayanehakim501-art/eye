@@ -1,0 +1,928 @@
+{
+
+  "_meta": {
+    "version": "2.0.0",
+    "description": "Comprehensive configuration for GodsEye Discord bot — all data-driven constants, commands, shop items, game data, and UI text in one place.",
+    "last_updated": "2026-06-15",
+    "schema_url": ""
+  },
+
+  "bot": {
+    "name": "Ryan's Slave",
+    "prefix": "!",
+    "default_color": 5793266,
+    "owner_id": null,
+    "support_server": null,
+    "invite_url": null,
+    "docs_url": null,
+
+    "colors": {
+      "primary": 5793266,
+      "premium": 15422878,
+      "success": 5764743,
+      "warning": 16705372,
+      "danger": 15545925,
+      "info": 5793266,
+      "dark_red": 9115648,
+      "osint_bg": 2831665,
+      "space": 736657,
+      "spotify": 1949012,
+      "chart": 5793266
+    },
+
+    "paths": {
+      "data_dir": "./data",
+      "log_file": "./logs/bot.log",
+      "database": "./data/godseye.db"
+    },
+
+    "intents": "all",
+
+    "status_rotation": [
+      {"type": "watching", "text": "over the server"},
+      {"type": "watching", "text": "over {guilds} servers"},
+      {"type": "listening", "text": "to music"},
+      {"type": "listening", "text": "to commands"},
+      {"type": "playing", "text": "with bots"},
+      {"type": "playing", "text": "with {users} users"},
+      {"type": "watching", "text": "chat activity"},
+      {"type": "listening", "text": "to reports"},
+      {"type": "playing", "text": "Discord"},
+      {"type": "watching", "text": "for !help"}
+    ],
+
+    "background_tasks": {
+      "reminder_check_interval": 30,
+      "status_rotation_interval": 60,
+      "voice_check_interval": 120,
+      "giveaway_check_interval": 30
+    }
+  },
+
+  "apis": {
+    "discord": {
+      "token_env": "DISCORD_TOKEN",
+      "required": true,
+      "doc": "Discord bot token from Discord Developer Portal"
+    },
+    "spotify": {
+      "client_id_env": "SPOTIFY_CLIENT_ID",
+      "client_secret_env": "SPOTIFY_CLIENT_SECRET",
+      "required": false,
+      "doc": "Spotify API credentials for music features"
+    },
+    "groq": {
+      "api_key_env": "GROQ_API_KEY",
+      "required": false,
+      "doc": "Groq API key for AI features (moderation, chat, analysis)"
+    },
+    "genius": {
+      "api_key_env": "GENIUS_API_KEY",
+      "required": false,
+      "doc": "Genius API key for song lyrics"
+    },
+    "openweather": {
+      "api_key_env": "OPENWEATHER_API_KEY",
+      "required": false,
+      "doc": "OpenWeatherMap API key for weather commands"
+    },
+    "translate": {
+      "api_key_env": "TRANSLATE_API_KEY",
+      "required": false,
+      "doc": "Google Cloud Translation API key"
+    },
+    "nasa": {
+      "api_key_env": "NASA_API_KEY",
+      "default": "DEMO_KEY",
+      "required": false,
+      "doc": "NASA API key for space commands"
+    }
+  },
+
+  "lavalink": {
+    "host": "127.0.0.1",
+    "port": 2333,
+    "password": "youshallnotpass"
+  },
+
+  "icons": {
+    "SUCCESS": "✅",
+    "ERROR": "❌",
+    "WARNING": "⚠️",
+    "INFO": "ℹ️",
+    "LOADING": "⏳",
+    "MUSIC": "🎵",
+    "MOD": "🛡️",
+    "MONEY": "💰",
+    "LEVEL": "⭐",
+    "TICKET": "🎫",
+    "FIRE": "🔥",
+    "SPARKLES": "✨",
+    "CROWN": "👑",
+    "ROCKET": "🚀",
+    "GEAR": "⚙️",
+    "LOCK": "🔒",
+    "UNLOCK": "🔓",
+    "SHIELD": "🛡️",
+    "SWORD": "⚔️",
+    "HEART": "❤️",
+    "STAR": "⭐",
+    "GEM": "💎",
+    "TIMER": "⏰",
+    "CHART": "📊",
+    "BOOK": "📖",
+    "HOUSE": "🏠",
+    "USER": "👤",
+    "USERS": "👥",
+    "CHANNEL": "💬",
+    "VOICE": "🔊",
+    "MICROPHONE": "🎤",
+    "GLOBE": "🌐",
+    "KEY": "🔑",
+    "TROPHY": "🏆",
+    "DICE": "🎲",
+    "CARD": "🃏",
+    "ROBOT": "🤖",
+    "MAGIC": "🪄",
+    "PIN": "📌",
+    "TRASH": "🗑️",
+    "EDIT": "✏️",
+    "PLUS": "➕",
+    "MINUS": "➖",
+    "SPACE": "🚀",
+    "SEARCH": "🔍",
+    "ARROW_RIGHT": "➡️",
+    "ARROW_LEFT": "⬅️",
+    "DOUBLE_ARROW_RIGHT": "⏩",
+    "DOUBLE_ARROW_LEFT": "⏪",
+    "EYE": "👁️"
+  },
+
+  "commands": {
+    "moderation": {
+      "title": "🛡️ Moderation",
+      "description": "Keep your server safe and clean",
+      "color_hint": "danger",
+      "commands": [
+        {"name": "warn",            "description": "Warn a user",                          "perms": "Mod",        "type": "hybrid", "implemented": true},
+        {"name": "warnings",        "description": "View user warnings",                   "perms": "Mod",        "type": "hybrid", "implemented": true},
+        {"name": "clearwarnings",   "description": "Clear all warnings for a user",        "perms": "Admin",      "type": "hybrid", "implemented": true},
+        {"name": "infractions",     "description": "View detailed infractions",             "perms": "Mod",        "type": "hybrid", "implemented": false},
+        {"name": "kick",            "description": "Kick a user from the server",          "perms": "Mod",        "type": "hybrid", "implemented": true},
+        {"name": "ban",             "description": "Ban a user from the server",           "perms": "Mod",        "type": "hybrid", "implemented": true},
+        {"name": "unban",           "description": "Unban a user by ID",                   "perms": "Mod",        "type": "hybrid", "implemented": true},
+        {"name": "softban",         "description": "Ban and unban to clear messages",       "perms": "Mod",        "type": "hybrid", "implemented": true},
+        {"name": "mute",            "description": "Timeout a user",                       "perms": "Mod",        "type": "hybrid", "implemented": true},
+        {"name": "unmute",          "description": "Remove timeout from a user",            "perms": "Mod",        "type": "hybrid", "implemented": true},
+        {"name": "purge",           "description": "Delete multiple messages (1-100)",      "perms": "Mod",        "type": "hybrid", "implemented": true},
+        {"name": "nuke",            "description": "Reset a channel completely",            "perms": "Admin",      "type": "hybrid", "implemented": true},
+        {"name": "slowmode",        "description": "Set channel slowmode in seconds",       "perms": "Mod",        "type": "prefix",  "implemented": true},
+        {"name": "lock",            "description": "Lock a channel",                       "perms": "Mod",        "type": "hybrid", "implemented": true},
+        {"name": "unlock",          "description": "Unlock a channel",                     "perms": "Mod",        "type": "hybrid", "implemented": true},
+        {"name": "lockdown",        "description": "Lock the entire server",                "perms": "Admin",      "type": "hybrid", "implemented": true},
+        {"name": "unlockdown",      "description": "End server lockdown",                   "perms": "Admin",      "type": "hybrid", "implemented": true},
+        {"name": "jail",            "description": "Jail a user (removes all roles)",       "perms": "Admin",      "type": "hybrid", "implemented": true},
+        {"name": "unjail",          "description": "Release user from jail (restore roles)", "perms": "Admin",     "type": "hybrid", "implemented": true},
+        {"name": "nickname",        "description": "Change a user's nickname",              "perms": "Mod",        "type": "hybrid", "implemented": false},
+        {"name": "dmtunnel",        "description": "Start a DM chat tunnel with a user",    "perms": "Mod",        "type": "hybrid", "implemented": true},
+        {"name": "closetunnel",     "description": "Close the active DM tunnel",            "perms": "Mod",        "type": "hybrid", "implemented": true},
+        {"name": "membercount",     "description": "Show server member statistics",         "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "history",         "description": "View user moderation history",          "perms": "Mod",        "type": "hybrid", "implemented": true},
+        {"name": "massrole",        "description": "Add a role to all members",             "perms": "Admin",      "type": "hybrid", "implemented": true},
+        {"name": "massnick",        "description": "Change/reset nicknames for all members","perms": "Admin",      "type": "hybrid", "implemented": true},
+        {"name": "antinuke",        "description": "Configure anti-nuke protection",        "perms": "Admin",      "type": "hybrid", "implemented": true},
+        {"name": "automod",         "description": "Configure AutoMod settings",            "perms": "Admin",      "type": "hybrid", "implemented": true},
+        {"name": "giveaway",        "description": "Manage server giveaways",               "perms": "Mod",        "type": "prefix",  "implemented": true}
+      ]
+    },
+
+    "economy": {
+      "title": "💰 Economy",
+      "description": "Earn, spend, and get rich",
+      "color_hint": "success",
+      "commands": [
+        {"name": "balance",         "description": "Check your balance",                    "perms": "Everyone",   "type": "hybrid", "implemented": true},
+        {"name": "daily",           "description": "Claim your daily reward",               "perms": "Everyone",   "type": "hybrid", "implemented": true},
+        {"name": "work",            "description": "Work for coins",                        "perms": "Everyone",   "type": "hybrid", "implemented": true},
+        {"name": "beg",             "description": "Beg for spare change",                  "perms": "Everyone",   "type": "prefix",  "implemented": false},
+        {"name": "give",            "description": "Transfer coins to another user",        "perms": "Everyone",   "type": "hybrid", "implemented": true},
+        {"name": "deposit",         "description": "Deposit coins to your bank",            "perms": "Everyone",   "type": "hybrid", "implemented": true},
+        {"name": "withdraw",        "description": "Withdraw coins from your bank",         "perms": "Everyone",   "type": "hybrid", "implemented": true},
+        {"name": "richest",         "description": "Richest users leaderboard",             "perms": "Everyone",   "type": "hybrid", "implemented": true},
+        {"name": "gamble",          "description": "Gamble your coins",                     "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "rob",             "description": "Rob another user",                      "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "crime",           "description": "Commit a crime for reward/risk",        "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "shop",            "description": "View the item shop",                    "perms": "Everyone",   "type": "hybrid", "implemented": true},
+        {"name": "buy",             "description": "Buy an item from the shop",             "perms": "Everyone",   "type": "hybrid", "implemented": true},
+        {"name": "sell",            "description": "Sell items for coins",                  "perms": "Everyone",   "type": "prefix",  "implemented": false},
+        {"name": "use",             "description": "Use an inventory item",                 "perms": "Everyone",   "type": "prefix",  "implemented": false},
+        {"name": "fish",            "description": "Go fishing for items",                  "perms": "Everyone",   "type": "prefix",  "implemented": false},
+        {"name": "mine",            "description": "Go mining for resources",               "perms": "Everyone",   "type": "prefix",  "implemented": false},
+        {"name": "hunt",            "description": "Go hunting for trophies",               "perms": "Everyone",   "type": "prefix",  "implemented": false},
+        {"name": "heist",           "description": "Start a server-wide heist",             "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "trade",           "description": "Trade coins with another user",         "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "market",          "description": "Browse/list/buy on the global market",  "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "auction",         "description": "Start or bid on auctions",              "perms": "Everyone",   "type": "prefix",  "implemented": true}
+      ]
+    },
+
+    "leveling": {
+      "title": "⭐ Leveling",
+      "description": "Climb the ranks and earn rewards",
+      "color_hint": "primary",
+      "commands": [
+        {"name": "rank",            "description": "View your rank card",                   "perms": "Everyone",   "type": "hybrid", "implemented": true},
+        {"name": "leaderboard",     "description": "Top users by XP",                       "perms": "Everyone",   "type": "hybrid", "implemented": true},
+        {"name": "weeklyxp",        "description": "Weekly XP leaderboard",                 "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "activityrank",    "description": "View your activity-based rank",         "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "prestige",        "description": "Reset level for bonuses",               "perms": "Everyone",   "type": "prefix",  "implemented": false},
+        {"name": "levelrewards",    "description": "View available level rewards",          "perms": "Everyone",   "type": "prefix",  "implemented": false},
+        {"name": "setreward",       "description": "Configure a level reward (Admin)",      "perms": "Admin",      "type": "prefix",  "implemented": false},
+        {"name": "xpmultiplier",    "description": "Manage XP multipliers (Admin)",         "perms": "Admin",      "type": "prefix",  "implemented": false}
+      ]
+    },
+
+    "music": {
+      "title": "🎵 Music",
+      "description": "Play music in voice channels",
+      "color_hint": "spotify",
+      "commands": [
+        {"name": "play",            "description": "Play a song from YouTube or query",     "perms": "Everyone",   "type": "hybrid", "implemented": true},
+        {"name": "spotify",         "description": "Play music from Spotify",               "perms": "Everyone",   "type": "hybrid", "implemented": true},
+        {"name": "playnext",        "description": "Add song to the top of the queue",      "perms": "DJ",         "type": "hybrid", "implemented": true},
+        {"name": "skip",            "description": "Skip the current song",                 "perms": "Everyone",   "type": "hybrid", "implemented": true},
+        {"name": "stop",            "description": "Stop music and disconnect",             "perms": "Everyone",   "type": "hybrid", "implemented": true},
+        {"name": "pause",           "description": "Pause the current song",                "perms": "DJ",         "type": "hybrid", "implemented": true},
+        {"name": "resume",          "description": "Resume the current song",               "perms": "DJ",         "type": "hybrid", "implemented": true},
+        {"name": "queue",           "description": "View the music queue",                  "perms": "Everyone",   "type": "hybrid", "implemented": true},
+        {"name": "nowplaying",      "description": "Show the currently playing song",       "perms": "Everyone",   "type": "hybrid", "implemented": true},
+        {"name": "musichistory",    "description": "View recently played songs",            "perms": "Everyone",   "type": "hybrid", "implemented": true},
+        {"name": "search",          "description": "Search YouTube for songs",              "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "volume",          "description": "Set volume (0-200%)",                   "perms": "DJ",         "type": "hybrid", "implemented": true},
+        {"name": "loop",            "description": "Toggle loop mode (off/song/queue)",     "perms": "DJ",         "type": "hybrid", "implemented": true},
+        {"name": "shuffle",         "description": "Toggle shuffle mode",                   "perms": "DJ",         "type": "hybrid", "implemented": true},
+        {"name": "remove",          "description": "Remove a song from the queue",          "perms": "DJ",         "type": "hybrid", "implemented": true},
+        {"name": "jump",            "description": "Jump to a song in the queue",           "perms": "DJ",         "type": "hybrid", "implemented": true},
+        {"name": "clearqueue",      "description": "Clear the entire queue",                "perms": "DJ",         "type": "hybrid", "implemented": true},
+        {"name": "seek",            "description": "Seek to a specific timestamp",          "perms": "DJ",         "type": "hybrid", "implemented": true},
+        {"name": "lyrics",          "description": "Get lyrics for the current song",       "perms": "Everyone",   "type": "hybrid", "implemented": true},
+        {"name": "autoplay",        "description": "Toggle related song autoplay",          "perms": "DJ",         "type": "hybrid", "implemented": true},
+        {"name": "bassboost",       "description": "Toggle bass boost filter",              "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "nightcore",       "description": "Toggle nightcore filter",               "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "karaoke",         "description": "Toggle karaoke vocal filter",           "perms": "Everyone",   "type": "prefix",  "implemented": false},
+        {"name": "favorites",       "description": "Manage your favorite songs",            "perms": "Everyone",   "type": "hybrid", "implemented": false},
+        {"name": "playlist",        "description": "Manage personal playlists",             "perms": "Everyone",   "type": "hybrid", "implemented": false}
+      ]
+    },
+
+    "utility": {
+      "title": "🔧 Utility",
+      "description": "Helpful tools and information",
+      "color_hint": "info",
+      "commands": [
+        {"name": "ping",            "description": "Check bot latency",                     "perms": "Everyone",   "type": "hybrid", "implemented": true},
+        {"name": "help",            "description": "Open the interactive help center",      "perms": "Everyone",   "type": "hybrid", "implemented": true},
+        {"name": "userinfo",        "description": "Get information about a user",          "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "serverinfo",      "description": "Get information about the server",      "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "avatar",          "description": "Get a user's avatar",                   "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "banner",          "description": "Get a user's banner",                   "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "serverassets",    "description": "Get server icon/banner URLs",           "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "serverstats",     "description": "Server analytics dashboard",            "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "remind",          "description": "Set a reminder",                        "perms": "Everyone",   "type": "hybrid", "implemented": true},
+        {"name": "poll",            "description": "Create a poll",                         "perms": "Everyone",   "type": "hybrid", "implemented": true},
+        {"name": "rep",             "description": "Give reputation points to a user",       "perms": "Everyone",   "type": "hybrid", "implemented": true},
+        {"name": "8ball",           "description": "Ask the magic 8-ball a question",       "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "roll",            "description": "Roll dice (e.g., 2d6)",                 "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "coinflip",        "description": "Flip a coin (optionally bet)",          "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "weather",         "description": "Get current weather for a city",        "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "time",            "description": "Get current time for a city",           "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "translate",       "description": "Translate text to another language",    "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "define",          "description": "Get the definition of a word",          "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "calculate",       "description": "Evaluate a mathematical expression",     "perms": "Everyone",   "type": "prefix",  "implemented": true}
+      ]
+    },
+
+    "fun": {
+      "title": "🎮 Fun & Games",
+      "description": "Games and entertainment for everyone",
+      "color_hint": "premium",
+      "commands": [
+        {"name": "trivia",          "description": "Answer a trivia question",              "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "rps",             "description": "Play Rock Paper Scissors with buttons", "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "guess",           "description": "Guess the number (1-100)",              "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "hangman",         "description": "Play a game of Hangman",                "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "guess_letter",    "description": "Guess a letter in Hangman",             "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "tictactoe",       "description": "Play Tic-Tac-Toe",                      "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "connect4",        "description": "Play Connect 4 against another user",    "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "wordchain",       "description": "Start a Word Chain game",               "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "wordchainend",    "description": "End the Word Chain game",               "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "fasttype",        "description": "Test your typing speed",                "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "battle",          "description": "Challenge a user to a coin battle",     "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "slots",           "description": "Play the slot machine",                 "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "blackjack",       "description": "Play Blackjack",                        "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "mafia",           "description": "Start a text-based Mafia game",         "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "mafiaelim",       "description": "Vote to eliminate a Mafia player",      "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "uno",             "description": "Start an UNO game",                     "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "unojoin",         "description": "Join the current UNO game",             "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "unoplay",         "description": "Play a card in UNO",                    "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "pokemon",         "description": "Catch wild Pokémon and battle",         "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "wouldyourather",  "description": "Play Would You Rather",                 "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "truth",           "description": "Get a Truth question",                  "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "dare",            "description": "Get a Dare challenge",                  "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "neverhaveiever",  "description": "Play Never Have I Ever",                "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "meme",            "description": "Get a random meme from Reddit",         "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "fact",            "description": "Get a random interesting fact",         "perms": "Everyone",   "type": "prefix",  "implemented": true},
+        {"name": "coinrain",        "description": "Start a coin drop event (Admin)",       "perms": "Admin",      "type": "prefix",  "implemented": true},
+        {"name": "lore",            "description": "Generate server lore using AI",         "perms": "Everyone",   "type": "prefix",  "implemented": true}
+      ]
+    },
+
+    "tickets": {
+      "title": "🎫 Tickets",
+      "description": "Support ticket system",
+      "color_hint": "info",
+      "commands": [
+        {"name": "ticketpanel",       "description": "Send the ticket panel to a channel",     "perms": "Admin",  "type": "both",    "implemented": true},
+        {"name": "ticketrename",      "description": "Rename this ticket channel",             "perms": "Staff",  "type": "hybrid",  "implemented": true},
+        {"name": "ticketpriority",    "description": "Set ticket priority",                    "perms": "Staff",  "type": "hybrid",  "implemented": true},
+        {"name": "tickettransfer",    "description": "Transfer ticket to another staff member","perms": "Staff",  "type": "hybrid",  "implemented": true},
+        {"name": "ticketclaim",       "description": "Claim this ticket",                      "perms": "Staff",  "type": "button",  "implemented": true},
+        {"name": "tickettranscript",  "description": "Export this ticket's transcript",        "perms": "Staff",  "type": "hybrid",  "implemented": false},
+        {"name": "ticketstats",       "description": "View ticket analytics",                  "perms": "Staff",  "type": "hybrid",  "implemented": false}
+      ]
+    },
+
+    "ai": {
+      "title": "🤖 AI",
+      "description": "AI-powered features using Groq",
+      "color_hint": "premium",
+      "commands": [
+        {"name": "ask",             "description": "Ask the AI a question",                 "perms": "Everyone", "type": "hybrid", "implemented": true},
+        {"name": "moderate",        "description": "AI-moderate a message",                 "perms": "Mod",      "type": "hybrid", "implemented": true},
+        {"name": "profile",         "description": "AI Personality Profiler",               "perms": "Everyone", "type": "hybrid", "implemented": true},
+        {"name": "summarize",       "description": "AI summary of recent chat messages",    "perms": "Everyone", "type": "prefix",  "implemented": true},
+        {"name": "sentiment",       "description": "AI sentiment analysis of a user",       "perms": "Everyone", "type": "prefix",  "implemented": true},
+        {"name": "rewrite",         "description": "Rewrite text in different styles",      "perms": "Everyone", "type": "prefix",  "implemented": false},
+        {"name": "roast",           "description": "Get an AI-powered roast",               "perms": "Everyone", "type": "prefix",  "implemented": false},
+        {"name": "detectai",        "description": "Check for AI-generated text",           "perms": "Everyone", "type": "prefix",  "implemented": false},
+        {"name": "chatbot",         "description": "Enable/Disable AI chatbot for server",  "perms": "Admin",    "type": "hybrid", "implemented": true},
+        {"name": "serveraudit",     "description": "AI-powered server security audit",      "perms": "Admin",    "type": "prefix",  "implemented": true},
+        {"name": "serverinsights",  "description": "AI server analytics report",            "perms": "Admin",    "type": "prefix",  "implemented": false},
+        {"name": "ticketai",        "description": "AI analysis of a support ticket",       "perms": "Staff",    "type": "prefix",  "implemented": false}
+      ]
+    },
+
+    "analytics": {
+      "title": "📊 Analytics",
+      "description": "Server activity and growth metrics",
+      "color_hint": "chart",
+      "commands": [
+        {"name": "activity",        "description": "Server activity charts",                "perms": "Everyone", "type": "prefix",  "implemented": false},
+        {"name": "growth",          "description": "Member growth statistics",              "perms": "Everyone", "type": "prefix",  "implemented": false},
+        {"name": "joins",           "description": "Join frequency tracking",               "perms": "Everyone", "type": "prefix",  "implemented": true},
+        {"name": "leaves",          "description": "Leave frequency tracking",              "perms": "Everyone", "type": "prefix",  "implemented": false},
+        {"name": "messages",        "description": "Message volume statistics",             "perms": "Everyone", "type": "prefix",  "implemented": true},
+        {"name": "topchannels",     "description": "Most active channels",                  "perms": "Everyone", "type": "prefix",  "implemented": false},
+        {"name": "voicestats",      "description": "Voice activity analytics",              "perms": "Everyone", "type": "prefix",  "implemented": false},
+        {"name": "heatmap",         "description": "Server-wide message activity heatmap",  "perms": "Everyone", "type": "prefix",  "implemented": true}
+      ]
+    },
+
+    "osint": {
+      "title": "🔍 OSINT & Security",
+      "description": "Digital investigation and security tools",
+      "color_hint": "osint_bg",
+      "commands": [
+        {"name": "osint",           "description": "Discover digital footprints across 35+ platforms", "perms": "Everyone", "type": "prefix",  "implemented": true},
+        {"name": "scanlink",        "description": "Security analysis for URLs",              "perms": "Everyone", "type": "prefix",  "implemented": true}
+      ]
+    },
+
+    "nasa": {
+      "title": "🚀 NASA Space Center",
+      "description": "Explore the cosmos",
+      "color_hint": "space",
+      "commands": [
+        {"name": "apod",            "description": "Astronomy Picture of the Day",           "perms": "Everyone", "type": "hybrid", "implemented": true},
+        {"name": "iss",             "description": "Track the International Space Station",  "perms": "Everyone", "type": "hybrid", "implemented": true}
+      ]
+    },
+
+    "admin": {
+      "title": "👑 Admin",
+      "description": "Server administration commands",
+      "color_hint": "danger",
+      "commands": [
+        {"name": "backup",          "description": "Download the bot database",              "perms": "Admin",    "type": "hybrid", "implemented": true},
+        {"name": "config",          "description": "Manage server settings",                 "perms": "Admin",    "type": "hybrid", "implemented": true},
+        {"name": "addcoins",        "description": "Give coins to a user",                   "perms": "Admin",    "type": "hybrid", "implemented": true},
+        {"name": "removecoins",     "description": "Take coins from a user",                 "perms": "Admin",    "type": "hybrid", "implemented": true},
+        {"name": "setlevel",        "description": "Set a user's level",                     "perms": "Admin",    "type": "hybrid", "implemented": true},
+        {"name": "setrep",          "description": "Set a user's reputation points",         "perms": "Admin",    "type": "hybrid", "implemented": true},
+        {"name": "resetuser",       "description": "Wipe all data for a user",               "perms": "Admin",    "type": "hybrid", "implemented": true}
+      ]
+    },
+
+    "exclusive": {
+      "title": "🛡️ GodsEye Security",
+      "description": "Advanced server oversight and investigation tools",
+      "color_hint": "dark_red",
+      "admin_only": true,
+      "commands": [
+        {"name": "investigate",       "description": "Deep-dive user investigation",             "perms": "Admin", "type": "prefix",  "implemented": true},
+        {"name": "deepinvestigate",   "description": "Enhanced deep-dive investigation",         "perms": "Admin", "type": "hybrid",  "implemented": true},
+        {"name": "trustscore",        "description": "AI-powered trust assessment of a user",    "perms": "Admin", "type": "prefix",  "implemented": true},
+        {"name": "serverhealth",      "description": "Overall server health check",              "perms": "Admin", "type": "prefix",  "implemented": true},
+        {"name": "raidscan",          "description": "Scan for pending raid activity",           "perms": "Admin", "type": "prefix",  "implemented": true},
+        {"name": "forensics",         "description": "Detailed message forensics",               "perms": "Admin", "type": "prefix",  "implemented": true},
+        {"name": "socialgraph",       "description": "Visual user relationship map",             "perms": "Admin", "type": "prefix",  "implemented": true},
+        {"name": "ghostpingtracker",  "description": "Track and view deleted ghost pings",       "perms": "Admin", "type": "prefix",  "implemented": true},
+        {"name": "messageheatmap",    "description": "Server-wide activity heatmap",             "perms": "Admin", "type": "prefix",  "implemented": true},
+        {"name": "threatlevel",       "description": "AI server threat level assessment",        "perms": "Admin", "type": "prefix",  "implemented": true}
+      ]
+    }
+  },
+
+  "ticket_categories": {
+    "general": {
+      "label": "General Support",
+      "emoji": "💬",
+      "description": "General questions and help requests",
+      "color": 5793266
+    },
+    "report": {
+      "label": "Report User",
+      "emoji": "🚨",
+      "description": "Report a user or incident",
+      "color": 15545925
+    },
+    "partnership": {
+      "label": "Partnership",
+      "emoji": "🤝",
+      "description": "Business and partnership inquiries",
+      "color": 5764743
+    },
+    "bug": {
+      "label": "Bug Report",
+      "emoji": "🐛",
+      "description": "Report a bug or issue with the bot",
+      "color": 16705372
+    },
+    "other": {
+      "label": "Other",
+      "emoji": "📋",
+      "description": "Something else not listed above",
+      "color": 5793266
+    }
+  },
+
+  "ticket_priority": {
+    "low":    {"emoji": "🟢", "color": 5764743},
+    "normal": {"emoji": "🔵", "color": 5793266},
+    "high":   {"emoji": "🟠", "color": 16705372},
+    "urgent": {"emoji": "🔴", "color": 15545925}
+  },
+
+  "shop_items": {
+    "xp_boost": {
+      "name": "XP Boost",
+      "price": 5000,
+      "emoji": "🚀",
+      "description": "Permanent 1.5x XP multiplier",
+      "effect": {"type": "set_multiplier", "value": 1.5},
+      "category": "perks"
+    },
+    "rob_shield": {
+      "name": "Rob Shield",
+      "price": 2500,
+      "emoji": "🛡️",
+      "description": "Blocks one robbery attempt",
+      "effect": {"type": "add_inventory", "key": "rob_shield", "amount": 1},
+      "category": "consumables"
+    },
+    "daily_boost": {
+      "name": "Daily Boost",
+      "price": 3000,
+      "emoji": "💰",
+      "description": "Doubles your next daily reward",
+      "effect": {"type": "add_inventory", "key": "daily_boost", "amount": 1},
+      "category": "consumables"
+    },
+    "lucky_charm": {
+      "name": "Lucky Charm",
+      "price": 7500,
+      "emoji": "🍀",
+      "description": "Increases gambling win chance by 5% for 1 hour",
+      "effect": {"type": "add_inventory", "key": "lucky_charm", "amount": 1},
+      "category": "consumables"
+    },
+    "xp_potion": {
+      "name": "XP Potion",
+      "price": 3000,
+      "emoji": "🧪",
+      "description": "Grants 500 bonus XP instantly",
+      "effect": {"type": "add_xp", "value": 500},
+      "category": "consumables"
+    }
+  },
+
+  "work_jobs": [
+    {"name": "💻 Programmer",   "min_pay": 200, "max_pay": 500},
+    {"name": "🎨 Artist",       "min_pay": 150, "max_pay": 400},
+    {"name": "🍔 Chef",         "min_pay": 100, "max_pay": 350},
+    {"name": "🚗 Driver",       "min_pay": 80,  "max_pay": 300},
+    {"name": "📚 Teacher",      "min_pay": 180, "max_pay": 450},
+    {"name": "🔧 Mechanic",     "min_pay": 120, "max_pay": 380}
+  ],
+
+  "economy": {
+    "daily_min": 500,
+    "daily_max": 1500,
+    "daily_cooldown_hours": 24,
+    "work_cooldown_hours": 1,
+    "gamble_win_chance": 0.45,
+    "rob_success_chance": 0.4,
+    "rob_min_steal": 50,
+    "rob_max_steal": 500,
+    "rob_fine_min": 50,
+    "rob_fine_max": 200,
+    "crime_success_chance": 0.35,
+    "crime_min_gain": 1000,
+    "crime_max_gain": 5000,
+    "crime_min_fine": 500,
+    "crime_max_fine": 2000,
+    "trivia_reward": 100,
+    "heist_base_success": 0.3,
+    "heist_per_person_bonus": 0.1,
+    "heist_max_success": 0.8,
+    "interest_rate": 0.001
+  },
+
+  "leveling": {
+    "xp_per_message_min": 15,
+    "xp_per_message_max": 25,
+    "xp_cooldown_seconds": 60,
+    "xp_formula": "100 * level^2",
+    "level_formula": "sqrt(xp / 100)",
+    "base_multiplier": 1.0,
+    "activity_tiers": [
+      {"min_messages": 5000, "name": "👑 Legend",    "color": 5793266},
+      {"min_messages": 2000, "name": "💎 Diamond",    "color": 49151},
+      {"min_messages": 1000, "name": "🏆 Platinum",   "color": 15064290},
+      {"min_messages": 500,  "name": "🥇 Gold",       "color": 16767232},
+      {"min_messages": 200,  "name": "🥈 Silver",     "color": 12632256},
+      {"min_messages": 50,   "name": "🥉 Bronze",     "color": 13469490},
+      {"min_messages": 0,    "name": "📝 Newcomer",   "color": 5793266}
+    ]
+  },
+
+  "music": {
+    "ffmpeg_before_options": "-reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5",
+    "ffmpeg_options": "-vn",
+    "ydl_format": "bestaudio/best",
+    "ydl_noplaylist": true,
+    "default_volume": 1.0,
+    "max_history": 10,
+    "max_search_results": 5,
+    "effects": {
+      "bassboost": "equalizer=f=40:width_type=h:width=50:g=10",
+      "nightcore": "asetrate=44100*1.25,atempo=1.06",
+      "karaoke": "stereotools=mlev=0.03"
+    },
+    "lyrics_search_limit": 3
+  },
+
+  "automod": {
+    "defaults": {
+      "enabled": false,
+      "anti_spam": true,
+      "anti_invite": true,
+      "anti_scam": true,
+      "anti_mention": true,
+      "max_mentions": 5,
+      "toxicity_threshold": 0.7,
+      "mod_mode": "balanced",
+      "log_channel": null
+    },
+    "spam_threshold": 5,
+    "spam_window_seconds": 5,
+    "mention_mute_minutes": 10,
+    "spam_mute_minutes": 5,
+    "invite_pattern": "(discord\\.gg|discord\\.com/invite|discordapp\\.com/invite)/[a-zA-Z0-9]+",
+    "scam_patterns": [
+      "(free|nitro|steam)\\s+(nitro|gift|codes)",
+      "@everyone.*nitro"
+    ]
+  },
+
+  "timers": {
+    "reminder_max_days": 7,
+    "trivia_timeout_seconds": 30,
+    "guess_timeout_seconds": 60,
+    "guess_max_attempts": 7,
+    "trade_timeout_seconds": 60,
+    "battle_timeout_seconds": 30,
+    "heist_recruitment_seconds": 60,
+    "coinrain_duration_seconds": 30,
+    "mafia_recruitment_seconds": 60,
+    "tictactoe_timeout_seconds": 60,
+    "c4_timeout_seconds": 120,
+    "uno_timeout_seconds": 60,
+    "auction_default_minutes": 10,
+    "auction_max_minutes": 1440
+  },
+
+  "raid_detection": {
+    "window_seconds": 30,
+    "join_threshold": 5,
+    "enabled": true
+  },
+
+  "osint_platforms": {
+    "GitHub": "https://github.com/{username}",
+    "Reddit": "https://www.reddit.com/user/{username}",
+    "Twitch": "https://www.twitch.tv/{username}",
+    "Roblox": "https://www.roblox.com/user.aspx?username={username}",
+    "Steam": "https://steamcommunity.com/id/{username}",
+    "Pinterest": "https://www.pinterest.com/{username}",
+    "SoundCloud": "https://soundcloud.com/{username}",
+    "HuggingFace": "https://huggingface.com/{username}",
+    "DockerHub": "https://hub.docker.com/u/{username}",
+    "Instagram": "https://www.instagram.com/{username}/",
+    "TikTok": "https://www.tiktok.com/@{username}",
+    "Medium": "https://medium.com/@{username}",
+    "Behance": "https://www.behance.net/{username}",
+    "Dribbble": "https://dribbble.com/{username}",
+    "Patreon": "https://www.patreon.com/{username}",
+    "Dev.to": "https://dev.to/{username}",
+    "Keybase": "https://keybase.io/{username}",
+    "Linktree": "https://linktr.ee/{username}",
+    "Letterboxd": "https://letterboxd.com/{username}/",
+    "Spotify": "https://open.spotify.com/user/{username}",
+    "Disqus": "https://disqus.com/by/{username}/",
+    "SlideShare": "https://www.slideshare.net/{username}",
+    "TradingView": "https://www.tradingview.com/u/{username}/",
+    "Chess.com": "https://www.chess.com/member/{username}",
+    "Duolingo": "https://www.duolingo.com/profile/{username}",
+    "DailyMotion": "https://www.dailymotion.com/{username}",
+    "Archive.org": "https://archive.org/details/@{username}",
+    "Replit": "https://replit.com/@{username}",
+    "Fiverr": "https://www.fiverr.com/{username}",
+    "Freelancer": "https://www.freelancer.com/u/{username}",
+    "Vimeo": "https://vimeo.com/{username}",
+    "Pastebin": "https://pastebin.com/u/{username}",
+    "TryHackMe": "https://tryhackme.com/p/{username}",
+    "Blogger": "https://{username}.blogspot.com",
+    "Canva": "https://www.canva.com/{username}",
+    "About.me": "https://about.me/{username}",
+    "Flipboard": "https://flipboard.com/@{username}",
+    "FortniteTracker": "https://fortnitetracker.com/profile/all/{username}"
+  },
+
+  "scam_domains": ["discorcl", "free-nitro", "steam-gift", "crypt-drop"],
+
+  "ai": {
+    "moderation_model": "llama-3.1-8b-instant",
+    "chat_model": "llama-3.1-70b-versatile",
+    "max_tokens_moderation": 100,
+    "temperature_moderation": 0,
+    "temperature_chat": 0.7,
+    "memory_max_exchanges": 10,
+    "system_prompts": {
+      "default": "You are a helpful Discord bot assistant. Be concise, friendly, and use formatting where appropriate.",
+      "moderation": "You are a Discord moderation AI. Analyze messages for: toxicity, harassment, hate speech, threats, NSFW, racism, scams. Respond ONLY in JSON: {\"verdict\": \"SAFE|WARN|DELETE|TIMEOUT|BAN\", \"confidence\": 0.0-1.0, \"reason\": \"brief explanation\"}",
+      "sentiment": "You are a linguistic analyst.",
+      "ticket_summary": "You are a senior support manager.",
+      "ai_detection": "You are an AI forensics expert.",
+      "rewrite": "You are a world-class editor.",
+      "lore": "You are an ancient chronicles teller.",
+      "profile": "You are an expert user psychologist.",
+      "audit": "You are an enterprise server security auditor."
+    }
+  },
+
+  "security": {
+    "lock_file": ".bot.lock",
+    "dangerous_permissions": ["administrator", "manage_guild", "manage_roles", "manage_webhooks", "ban_members"],
+    "risk_scoring": {
+      "account_age_days_threshold": 7,
+      "account_age_risk_score": 30,
+      "account_age_moderate_days": 30,
+      "account_age_moderate_score": 15,
+      "join_age_days_threshold": 3,
+      "join_age_risk_score": 20,
+      "per_warning_score": 15,
+      "no_avatar_score": 10,
+      "no_roles_score": 5,
+      "max_risk_score": 100
+    },
+    "trust_scoring": {
+      "baseline": 50,
+      "max_account_age_bonus": 20,
+      "account_age_unit_days": 30,
+      "max_tenure_bonus": 15,
+      "tenure_unit_days": 7,
+      "max_activity_bonus": 20,
+      "activity_unit_messages": 100,
+      "max_roles_bonus": 10,
+      "roles_per_bonus": 2,
+      "per_warning_penalty": 10,
+      "no_avatar_penalty": 5,
+      "max_score": 100,
+      "trusted_threshold": 80,
+      "neutral_threshold": 55,
+      "suspicious_threshold": 30
+    },
+    "health_scoring": {
+      "max_bot_ratio": 0.3,
+      "min_online_ratio": 0.05,
+      "max_roles": 50
+    }
+  },
+
+  "games": {
+    "hangman_words": [
+      "python", "discord", "programming", "developer", "challenge",
+      "gemini", "claude", "javascript", "typescript", "algorithm",
+      "database", "function", "variable", "syntax", "compiler"
+    ],
+    "fasttype_sentences": [
+      "The quick brown fox jumps over the lazy dog.",
+      "Asynchronous programming requires complex thread management.",
+      "Cryptographic protocols ensure data integrity across the network.",
+      "Heuristics can improve search efficiency in large state spaces.",
+      "Quantum computing leverages superposition and entanglement.",
+      "Machine learning models are trained on massive datasets.",
+      "Distributed systems provide high availability and fault tolerance.",
+      "Full-stack development involves both front-end and back-end logic.",
+      "Virtual reality creates immersive simulated environments.",
+      "Cloud computing enables scalable on-demand resource provisioning."
+    ],
+    "pokemon": [
+      {"name": "Charmander", "hp": 39,  "atk": 52,  "emoji": "🔥"},
+      {"name": "Squirtle",   "hp": 44,  "atk": 48,  "emoji": "💧"},
+      {"name": "Bulbasaur",  "hp": 45,  "atk": 49,  "emoji": "🌿"},
+      {"name": "Pikachu",    "hp": 35,  "atk": 55,  "emoji": "⚡"},
+      {"name": "Eevee",      "hp": 55,  "atk": 45,  "emoji": "🦊"},
+      {"name": "Gengar",     "hp": 60,  "atk": 65,  "emoji": "👻"},
+      {"name": "Mewtwo",     "hp": 106, "atk": 110, "emoji": "🔮"},
+      {"name": "Snorlax",    "hp": 160, "atk": 55,  "emoji": "💤"},
+      {"name": "Gyarados",   "hp": 95,  "atk": 95,  "emoji": "🐉"},
+      {"name": "Magikarp",   "hp": 20,  "atk": 10,  "emoji": "🐟"}
+    ],
+    "slot_symbols": [
+      {"symbol": "🍒", "weight": 30},
+      {"symbol": "🍋", "weight": 25},
+      {"symbol": "🍊", "weight": 20},
+      {"symbol": "🍇", "weight": 15},
+      {"symbol": "⭐", "weight": 5},
+      {"symbol": "💎", "weight": 3},
+      {"symbol": "7️⃣", "weight": 2}
+    ],
+    "slot_multipliers": {
+      "💎": 10,
+      "7️⃣": 7,
+      "default": 5
+    },
+    "slot_pair_multiplier": 2
+  },
+
+  "trivia_questions": [
+    {"question": "Which planet is known as the 'Red Planet'?",                  "options": ["Venus", "Mars", "Jupiter", "Saturn"],              "correct": 1},
+    {"question": "What is the chemical symbol for Gold?",                      "options": ["Ag", "Fe", "Au", "Pb"],                            "correct": 2},
+    {"question": "Who wrote the play 'Hamlet'?",                               "options": ["Marlowe", "Shakespeare", "Jonson", "Webster"],      "correct": 1},
+    {"question": "What is the capital of Japan?",                              "options": ["Seoul", "Beijing", "Tokyo", "Bangkok"],             "correct": 2},
+    {"question": "How many continents are on Earth?",                          "options": ["5", "6", "7", "8"],                                "correct": 2},
+    {"question": "What is the largest ocean on Earth?",                        "options": ["Atlantic", "Indian", "Arctic", "Pacific"],         "correct": 3},
+    {"question": "What is the square root of 64?",                             "options": ["6", "7", "8", "9"],                                "correct": 2},
+    {"question": "Who painted the Mona Lisa?",                                 "options": ["Van Gogh", "Picasso", "Da Vinci", "Rembrandt"],    "correct": 2},
+    {"question": "What is the most spoken language in the world?",             "options": ["English", "Spanish", "Mandarin", "Hindi"],          "correct": 2},
+    {"question": "Which element has the atomic number 1?",                     "options": ["Helium", "Hydrogen", "Oxygen", "Carbon"],           "correct": 1},
+    {"question": "In which year did the Titanic sink?",                        "options": ["1910", "1912", "1914", "1916"],                    "correct": 1},
+    {"question": "What is the currency of the United Kingdom?",                "options": ["Euro", "Dollar", "Pound", "Yen"],                  "correct": 2},
+    {"question": "Who developed the theory of relativity?",                    "options": ["Newton", "Einstein", "Hawking", "Galileo"],         "correct": 1},
+    {"question": "What is the capital of Australia?",                          "options": ["Sydney", "Melbourne", "Canberra", "Perth"],        "correct": 2},
+    {"question": "Which is the longest river in the world?",                   "options": ["Amazon", "Nile", "Yangtze", "Mississippi"],        "correct": 1},
+    {"question": "What is the hardest natural substance on Earth?",            "options": ["Gold", "Iron", "Diamond", "Quartz"],               "correct": 2},
+    {"question": "Which country is known as the Land of the Rising Sun?",      "options": ["China", "Korea", "Japan", "Thailand"],             "correct": 2},
+    {"question": "How many bits are in a byte?",                               "options": ["4", "8", "16", "32"],                              "correct": 1},
+    {"question": "What is the largest organ in the human body?",               "options": ["Heart", "Lungs", "Liver", "Skin"],                 "correct": 3},
+    {"question": "Which gas do plants absorb from the atmosphere?",            "options": ["Oxygen", "Carbon Dioxide", "Nitrogen", "Hydrogen"],"correct": 1},
+    {"question": "What is the capital of Italy?",                              "options": ["Venice", "Florence", "Rome", "Milan"],             "correct": 2},
+    {"question": "Who was the first person to walk on the Moon?",              "options": ["Buzz Aldrin", "Neil Armstrong", "Yuri Gagarin", "John Glenn"], "correct": 1},
+    {"question": "What is the freezing point of water in Celsius?",            "options": ["-32", "0", "32", "100"],                           "correct": 1},
+    {"question": "Which animal is known as the 'Ship of the Desert'?",         "options": ["Horse", "Elephant", "Camel", "Llama"],             "correct": 2},
+    {"question": "What is the largest desert in the world?",                   "options": ["Sahara", "Gobi", "Antarctic", "Arabian"],          "correct": 2},
+    {"question": "In what year did World War II end?",                         "options": ["1943", "1944", "1945", "1946"],                    "correct": 2},
+    {"question": "What is the smallest prime number?",                         "options": ["0", "1", "2", "3"],                                "correct": 2},
+    {"question": "Which planet has the most moons?",                           "options": ["Mars", "Jupiter", "Saturn", "Neptune"],            "correct": 2},
+    {"question": "What is the capital of Canada?",                             "options": ["Toronto", "Vancouver", "Montreal", "Ottawa"],      "correct": 3},
+    {"question": "Who discovered penicillin?",                                 "options": ["Fleming", "Pasteur", "Curie", "Lister"],           "correct": 0},
+    {"question": "What is the chemical formula for water?",                    "options": ["CO2", "H2O", "O2", "NaCl"],                        "correct": 1},
+    {"question": "Which country is the largest by land area?",                 "options": ["USA", "China", "Russia", "Canada"],                "correct": 2},
+    {"question": "What is the capital of Egypt?",                              "options": ["Cairo", "Alexandria", "Luxor", "Giza"],            "correct": 0},
+    {"question": "Which bird is often associated with peace?",                 "options": ["Eagle", "Hawk", "Dove", "Raven"],                  "correct": 2},
+    {"question": "What is the process by which plants make food?",             "options": ["Respiration", "Digestion", "Photosynthesis", "Osmosis"], "correct": 2},
+    {"question": "How many strings does a standard guitar have?",              "options": ["4", "5", "6", "7"],                                "correct": 2},
+    {"question": "What is the capital of Brazil?",                             "options": ["Rio", "Sao Paulo", "Brasilia", "Salvador"],        "correct": 2},
+    {"question": "Which continent is the Sahara Desert located on?",           "options": ["Asia", "Africa", "South America", "Australia"],     "correct": 1},
+    {"question": "Who wrote the Harry Potter series?",                         "options": ["Tolkien", "Lewis", "Rowling", "Dahl"],             "correct": 2},
+    {"question": "What is the primary gas in the Sun?",                        "options": ["Oxygen", "Nitrogen", "Hydrogen", "Helium"],        "correct": 2},
+    {"question": "What is the capital of Russia?",                             "options": ["St Petersburg", "Moscow", "Kiev", "Minsk"],         "correct": 1}
+  ],
+
+  "wyr_questions": [
+    ["Fight 100 duck-sized horses", "Fight 1 horse-sized duck"],
+    ["Have unlimited money but no friends", "Have unlimited friends but no money"],
+    ["Be able to fly", "Be invisible at will"],
+    ["Know when you will die", "Know how you will die"],
+    ["Lose all your memories from birth to now", "Never be able to make new long-term memories"],
+    ["Be the funniest person in every room", "Be the smartest person in every room"],
+    ["Only eat sweet foods forever", "Only eat savoury foods forever"],
+    ["Live 100 years in mediocre health", "Live 50 years in perfect health"],
+    ["Never use social media again", "Never watch a movie or show again"],
+    ["Always be 10 minutes late", "Always be 20 minutes early"],
+    ["Have free WiFi everywhere", "Have free coffee everywhere"],
+    ["Be famous but hated", "Be unknown but loved"],
+    ["Have a photographic memory", "Add 40 IQ points permanently"],
+    ["Be able to speak every language", "Be able to play every instrument"],
+    ["Win the lottery but lose all friends", "Be broke but have an amazing group of friends"]
+  ],
+
+  "truth_questions": [
+    "What's the most embarrassing thing you've done in public?",
+    "Have you ever lied to get out of trouble? What was the lie?",
+    "What's the biggest secret you've kept from your family?",
+    "What's the most childish thing you still do?",
+    "Have you ever ghosted someone? Do you regret it?",
+    "What's a bad habit you have that nobody knows about?",
+    "What's the weirdest dream you've ever had?",
+    "What's something you've done that you'd be too embarrassed to post online?",
+    "If you could change one thing about yourself, what would it be?",
+    "What's the worst gift you've ever received and who gave it to you?",
+    "Have you ever cheated at a game? Explain.",
+    "What is your biggest irrational fear?",
+    "Have you ever pretended to like something just to impress someone?",
+    "What's the strangest thing you've googled?",
+    "What's the most trouble you've ever been in?"
+  ],
+
+  "dare_challenges": [
+    "Type your next 5 messages using only your nose (and share a photo if possible).",
+    "Send a compliment to the last person you messaged outside of Discord.",
+    "Use an accent for your next 5 messages.",
+    "Change your nickname to something embarrassing for 1 hour.",
+    "Speak in third person for the next 10 minutes.",
+    "Write a 3-line poem about the person to your left in this server.",
+    "React to the last 10 messages in this channel with 🤡.",
+    "Change your status to something embarrassing for 30 minutes.",
+    "Send the 5th photo in your camera roll (no context).",
+    "Type a sentence using only emojis and let others guess it.",
+    "Confess something you've never told anyone in this server.",
+    "Send a voice message singing one line of a song.",
+    "DM a random server member a compliment.",
+    "Write a fake news headline about the server owner.",
+    "Describe yourself using only food names."
+  ],
+
+  "nhie_statements": [
+    "Never have I ever lied about my age online.",
+    "Never have I ever pulled an all-nighter for a game.",
+    "Never have I ever googled myself.",
+    "Never have I ever sent a text to the wrong person.",
+    "Never have I ever broken a bone.",
+    "Never have I ever eaten a whole pizza by myself.",
+    "Never have I ever cried at a movie.",
+    "Never have I ever been in a fistfight.",
+    "Never have I ever sleepwalked.",
+    "Never have I ever spoken to a celebrity.",
+    "Never have I ever sung karaoke in public.",
+    "Never have I ever been on TV.",
+    "Never have I ever faked being sick to skip something.",
+    "Never have I ever stayed awake for 24+ hours.",
+    "Never have I ever won a bet."
+  ],
+
+  "8ball_responses": [
+    "Data indicates: Yes.",
+    "Logic dictates affirmative.",
+    "Calculated probability: Certain.",
+    "Outcome likely.",
+    "Sources verify.",
+    "Analysis suggests: Yes.",
+    "Probability high.",
+    "System confirms.",
+    "Affirmative.",
+    "Signs point to confirmation.",
+    "Data inconclusive, retry.",
+    "Request queued, ask later.",
+    "Confidential data, cannot disclose.",
+    "Unable to predict current vector.",
+    "Concentrate and re-run query.",
+    "Negative probability.",
+    "Analysis suggests: No.",
+    "Calculated probability: Unlikely.",
+    "Outlook negative.",
+    "Data indicates failure."
+  ]
+}

@@ -1,0 +1,209 @@
+--- MODERATION ---
+warn            - Warn a user
+warnings        - View user warnings
+clearwarnings   - Clear all warnings
+kick            - Kick a user
+ban             - Ban a user
+unban           - Unban by ID
+mute            - Timeout a user
+unmute          - Remove timeout
+purge           - Delete messages
+softban         - Ban and unban to clear messages
+nuke            - Reset a channel completely
+slowmode        - Set channel slowmode
+lock            - Lock channel
+unlock          - Unlock channel
+automod         - Configure automod
+giveaway        - Manage server giveaways
+dmtunnel        - Start a DM chat tunnel
+closetunnel     - Close active DM tunnel
+membercount     - Show server member stats
+jail            - Jail a user (Admin)
+unjail          - Release a user from jail (Admin)
+nickname        - Change a user's nickname (Mod)
+history         - View user moderation history (Mod)
+infractions     - View detailed infractions (Mod)
+massrole        - Manage roles for many users
+massnick        - Change nicknames for many users
+lockdown        - Lock the entire server
+unlockdown      - End server lockdown
+antinuke        - Configure anti-nuke settings
+
+--- ECONOMY ---
+balance         - Check your balance
+daily           - Claim daily reward
+work            - Work for coins
+give            - Transfer coins to someone
+deposit         - Deposit to bank
+withdraw        - Withdraw from bank
+richest         - Richest users leaderboard
+gamble          - Gamble your coins
+rob             - Rob another user
+shop            - View the item shop
+buy             - Buy an item from the shop
+crime           - Commit a crime for reward/risk (Everyone)
+heist           - Start a server-wide heist (Everyone) [Under Development]
+fish            - Go fishing for items (Everyone)
+mine            - Go mining for resources (Everyone)
+hunt            - Go hunting for trophies (Everyone)
+beg             - Beg for spare change (Everyone)
+use             - Use an inventory item (Everyone)
+sell            - Sell items for coins (Everyone)
+trade           - Trade with other users (Everyone) [Under Development]
+market          - Browse the global market (Everyone) [Under Development]
+auction         - Start or bid on auctions (Everyone) [Under Development]
+
+--- LEVELING ---
+rank            - View your rank card
+leaderboard     - Top users by XP
+prestige        - Reset level for bonuses (Everyone)
+levelrewards    - View available level rewards (Everyone)
+setreward       - Configure a level reward (Admin)
+weeklyxp        - Weekly XP leaderboard (Everyone) [Under Development]
+xpmultiplier    - Manage XP multipliers (Admin)
+activityrank    - View activity based rank (Everyone) [Under Development]
+
+--- MUSIC ---
+play            - Play a song
+spotify         - Play from Spotify
+skip            - Skip current song
+stop            - Stop and leave
+history         - View recently played songs
+queue           - View queue
+nowplaying      - Current song
+volume          - Set volume
+loop            - Toggle loop
+shuffle         - Toggle shuffle
+pause           - Pause current song
+resume          - Resume current song
+search          - Search YouTube
+remove          - Remove song from queue
+jump            - Jump to song in queue
+clearqueue      - Clear the queue
+lyrics          - Get song lyrics
+playnext        - Add song to top of queue (DJ)
+seek            - Seek to a specific timestamp (DJ)
+autoplay        - Toggle related song autoplay (DJ)
+favorites       - Manage your favorite songs (Everyone)
+playlist        - Manage personal playlists (Everyone)
+bassboost       - Toggle bass boost filter (Everyone)
+nightcore       - Toggle nightcore filter (Everyone)
+karaoke         - Toggle karaoke vocal filter (Everyone)
+
+--- UTILITY ---
+ping            - Check bot latency
+help            - Open the help center
+userinfo        - Get user info
+serverinfo      - Get server info
+avatar          - Get user avatar
+banner          - Get user banner
+serverassets    - Get server icon/banner
+remind          - Set a reminder
+poll            - Create a poll
+8ball           - Ask the magic 8-ball
+weather         - Get weather info
+time            - Get current time for a city
+translate       - Translate text
+define          - Get word definition
+calculate       - Evaluate math expression
+roll            - Roll dice
+coinflip        - Flip a coin
+rep             - Give reputation points
+serverstats     - Server analytics dashboard
+
+--- FUN & GAMES ---
+trivia          - Trivia question
+rps             - Rock paper scissors
+guess           - Guess the number
+hangman         - Play Hangman
+guess_letter    - Guess a letter in Hangman
+tictactoe       - Play Tic-Tac-Toe
+fasttype        - Test your typing speed
+meme            - Get a random meme
+fact            - Get a random fact
+slots           - Slot machine
+blackjack       - Play blackjack
+lore            - Generate server lore
+wouldyourather  - Play Would You Rather (Everyone) [Under Development]
+truth           - Play Truth (Everyone) [Under Development]
+dare            - Play Dare (Everyone) [Under Development]
+neverhaveiever  - Play NHIE (Everyone) [Under Development]
+battle          - Challenge a user to battle (Everyone) [Under Development]
+coinrain        - Start a coin drop event (Everyone) [Under Development]
+connect4        - Play Connect 4 (Everyone) [Under Development]
+wordchain       - Play Word Chain (Everyone) [Under Development]
+mafia           - Start a Mafia game (Everyone) [Under Development]
+uno             - Start an Uno game (Everyone) [Under Development]
+pokemon         - Pokemon mini-game (Everyone) [Under Development]
+
+--- AI ---
+ask             - Ask AI a question
+moderate        - AI moderate a message
+profile         - AI Personality Profiler
+serveraudit     - AI-powered server security audit
+summarize       - AI summary of chat history (Everyone)
+rewrite         - Rewrite text in different styles (Everyone)
+roast           - Get an AI-powered roast (Everyone)
+sentiment       - Analyze user sentiment (Everyone)
+detectai        - Check for AI-generated text (Everyone)
+ticketai        - AI analysis of support ticket (Staff) [Under Development]
+serverinsights  - AI server analytics report (Admin) [Under Development]
+chatbot         - Enable/Disable AI chatbot (Admin)
+
+--- TICKETS ---
+ticketpanel     - Send ticket panel
+ticketclaim     - Staff claim a ticket (Staff)
+ticketrename    - Rename a ticket channel (Staff) [Under Development]
+ticketpriority  - Set ticket priority (Staff) [Under Development]
+tickettranscript- Export ticket history (Staff)
+ticketstats     - View ticket analytics (Staff)
+tickettransfer  - Transfer ticket to staff (Staff) [Under Development]
+
+--- ANALYTICS ---
+activity        - Server activity charts (Everyone)
+growth          - Member growth stats (Everyone) [Under Development]
+joins           - Join frequency tracking (Everyone) [Under Development]
+leaves          - Leave frequency tracking (Everyone) [Under Development]
+topchannels     - Most active channels (Everyone) [Under Development]
+voicestats      - Voice activity analytics (Everyone) [Under Development]
+messages        - Message volume stats (Everyone) [Under Development]
+heatmap         - Message activity heatmap (Everyone) [Under Development]
+
+--- OSINT & SECURITY ---
+osint           - Discover digital footprints
+scanlink        - Security analysis for URLs
+
+--- NASA SPACE CENTER ---
+apod            - Astronomy Picture of the Day
+iss             - Track the Space Station
+
+--- ADMIN ---
+backup          - Download the bot database
+config          - Manage server settings
+addcoins        - Give coins to a user
+removecoins     - Take coins from a user
+setlevel        - Set user level
+setrep          - Set user reputation
+resetuser       - Wipe all user data
+
+--- GOD'S EYE EXCLUSIVE ---
+investigate     - Deep-dive user investigation (Admin) [Under Development]
+trustscore      - AI Trust assessment (Admin) [Under Development]
+serverhealth    - Overall server health check (Admin) [Under Development]
+raidscan        - Scan for pending raids (Admin) [Under Development]
+forensics       - Detailed message forensics (Admin) [Under Development]
+socialgraph     - Visual user relationship map (Admin) [Under Development]
+ghostpingtracker- Track deleted pings (Admin) [Under Development]
+messageheatmap  - Server-wide activity map (Admin) [Under Development]
+threatlevel     - AI server threat assessment (Admin) [Under Development]
+
+--- GOD'S EYE EXCLUSIVE ---
+investigate     - Deep-dive user investigation
+trustscore      - AI user trust assessment
+serverhealth    - Overall server health check
+raidscan        - Scan for pending raids
+forensics       - Detailed message forensics
+socialgraph     - Visual user relationship map
+ghostpingtracker- Track deleted pings
+messageheatmap  - Server-wide activity map
+threatlevel     - AI server threat assessment
